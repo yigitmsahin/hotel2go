@@ -58,7 +58,7 @@ Başvurular veritabanında tutulmaz; etkinlik adı iletişim ekranına taşını
 
 ### Site ayarları
 
-Ana ekran yazıları ve görseli, hakkımızda metinleri, kurumsal giriş metni, iletişim bilgileri ve ana sayfa bölüm sıralaması düzenlenebilir. Bir bölümü sıralama listesinden çıkarmak yalnızca ana sayfadaki o bölümü gizler; ilgili iç sayfa ve menü bağlantısı korunur.
+Ana ekran yazıları ve görseli, kurucu adı soyadı, hakkımızda metinleri, kurumsal giriş metni, iletişim bilgileri ve ana sayfa bölüm sıralaması düzenlenebilir. Kurucu adı `Esen Türemiş` olarak ayarlanmıştır; Hakkımızda sayfası ve yazıların yazar bilgisi bu alanı kullanır. Bir bölümü sıralama listesinden çıkarmak yalnızca ana sayfadaki o bölümü gizler; ilgili iç sayfa ve menü bağlantısı korunur.
 
 WhatsApp numarası `905345076186`, görünen telefon `+90 534 507 61 86`, Instagram `@hotel2goo` ve iletişim e-postası `hotel2goo@outlook.com` olarak ayarlanmıştır. E-posta bağlantıları ve mesaj taslağı seçeneği etkindir. E-posta yönlendirmesi için ziyaretçinin cihazında bir e-posta uygulaması tanımlı olmalıdır.
 

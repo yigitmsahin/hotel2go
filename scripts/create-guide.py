@@ -7,6 +7,7 @@ from pathlib import Path
 from io import BytesIO
 from xml.sax.saxutils import escape
 import os
+import json
 
 from PIL import Image as PILImage
 from reportlab.pdfgen import canvas
@@ -21,6 +22,7 @@ from reportlab.platypus import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
+OWNER = json.loads((ROOT / 'content/site.json').read_text(encoding='utf-8'))['founderName']
 OUT = ROOT / 'output/pdf/Hotel2Go_Kullanim_Kilavuzu.pdf'
 OUT.parent.mkdir(parents=True, exist_ok=True)
 FONT_DIR = Path(os.environ.get('HOTEL2GO_GUIDE_FONT_DIR', 'C:/Windows/Fonts'))
@@ -119,7 +121,7 @@ def header_footer(c, doc):
     c.line(48, 43, WIDTH - 48, 43)
     c.setFillColor(MUTED)
     c.setFont('H2G', 8)
-    c.drawString(48, 28, '27 Kasım 2026  |  Sürüm 1.0  |  hotel2goo.com')
+    c.drawString(48, 28, '27 Kasım 2026  |  Sürüm 1.1  |  hotel2goo.com')
     c.drawRightString(WIDTH - 48, 28, str(doc.page))
     c.restoreState()
 
@@ -131,7 +133,7 @@ story += [p('Siteyi keşfedin, içerikleri yönetin ve geri bildirimlerinizi tek
 cover_shot = ROOT / 'docs/images/site-preview.png'
 story += [photo(cover_shot, CONTENT_WIDTH, 210), Spacer(1, 15)]
 story += [p('<b>Siteyi inceleyin</b><br/>' + link(PREVIEW), 'body')]
-story += [p('<b>Hedef alan adı:</b> hotel2goo.com<br/><b>İletişim:</b> hotel2goo@outlook.com  |  +90 534 507 61 86', 'small')]
+story += [p(f'<b>Hazırlanan:</b> {escape(OWNER)}<br/><b>Hedef alan adı:</b> hotel2goo.com<br/><b>İletişim:</b> hotel2goo@outlook.com  |  +90 534 507 61 86', 'small')]
 story += [note('Bu sürüm değerlendirme içindir.', 'Otel yazıları, etkinlikler ve seyahat fotoğrafları örnektir. Dijital rehber satışı kapalıdır. Özel alan adı henüz bağlanmamıştır.')]
 story += [PageBreak()]
 

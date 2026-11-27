@@ -43,6 +43,11 @@ content:
         label: Marka adı
         type: string
         required: true
+      - name: founderName
+        label: Kurucu adı soyadı
+        type: string
+        required: true
+        description: 'Hakkımızda sayfasındaki tanıtım ve imza ile yazıların yazar bilgisinde kullanılır.'
       - name: slogan
         label: Slogan
         type: string
