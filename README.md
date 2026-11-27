@@ -9,7 +9,9 @@ Hotel2Go için mobil uyumlu, çok sayfalı ve Pages CMS ile düzenlenebilir stat
 - Hedef özel alan adı: `hotel2goo.com`. DNS bağlantısı henüz yapılmamıştır.
 - Müşteriye yönelik PDF kılavuz: [Kullanım ve değerlendirme kılavuzu](output/pdf/Hotel2Go_Kullanim_Kilavuzu.pdf).
 
-Önizleme örnek içeriklerle değerlendirme içindir ve arama motorlarına kapalıdır. Pages CMS editör alanları hazırdır; yönetici hesabının GitHub uygulaması/depo erişimi ilk girişte ayrıca bağlanmalıdır. Siteyi incelemek için CMS hesabına ihtiyaç yoktur.
+Önizleme GitHub Pages üzerinde yayımlanmıştır; örnek içeriklerle değerlendirme içindir ve arama motorlarına kapalıdır. Pages CMS editör alanları hazırdır; yönetici hesabının GitHub uygulaması/depo erişimi ilk girişte ayrıca bağlanmalıdır. Siteyi incelemek için CMS hesabına ihtiyaç yoktur.
+
+PDF kılavuz, müşteri için inceleme/geri bildirim şablonu, editöre giriş, otel ve etkinlik ekleme, iletişim ayarları ve son yayın adımlarını içerir. Güncellemek için ReportLab ve Pillow kurulu bir Python ortamında `python scripts/create-guide.py` çalıştırın. Betik Windows Segoe UI yazı tiplerini kullanır; başka bir sistemde aynı font dosyalarının bulunduğu klasörü `HOTEL2GO_GUIDE_FONT_DIR` ortam değişkeniyle belirtin. Kapak görselinin kaynağı `docs/images/site-preview.png` dosyasıdır. PDF üretimi normal site yayınının bir parçası değildir.
 
 ## Yerelde açma
 
