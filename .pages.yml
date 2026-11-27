@@ -1,0 +1,376 @@
+media:
+  input: assets/images
+  output: /assets/images
+  extensions: [webp, jpg, jpeg, png, avif]
+  rename: safe
+
+components:
+  title:
+    type: string
+    required: true
+  slug:
+    type: string
+    required: true
+    pattern:
+      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+      message: 'Küçük İngilizce harf, rakam ve tire kullanın. Örnek: kemer-otel-notlari'
+    description: 'Sayfanın adresi. Yayımladıktan sonra değiştirmeyin; eski bağlantılar çalışmaz.'
+  published:
+    type: boolean
+    description: 'Açık: yayımla. Kapalı: taslak olarak sakla. Taslaklar site çıktısına dahil edilmez.'
+  sample:
+    type: boolean
+    description: 'Örnek içerikler yalnızca tasarım önizlemesi açıkken görünür ve örnek olarak etiketlenir.'
+  body:
+    type: rich-text
+    options:
+      format: markdown
+      switcher: false
+    description: 'Başlık, paragraf, liste, bağlantı ve fotoğraf ekleyebilirsiniz.'
+  region:
+    type: select
+    options:
+      values: ['Antalya', 'Bodrum & Ege', 'Mısır']
+
+content:
+  - name: site
+    label: 'Site ayarları & ana sayfa'
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: name
+        label: Marka adı
+        type: string
+        required: true
+      - name: slogan
+        label: Slogan
+        type: string
+      - name: description
+        label: Genel SEO açıklaması
+        type: text
+      - name: url
+        label: Site adresi
+        type: string
+        required: true
+        description: 'Örnek: https://hotel2goo.com. Alan adı bağlantısını ayrıca GitHub Pages ve DNS üzerinden yapın.'
+      - name: email
+        label: İletişim e-postası
+        type: string
+        description: 'Boş bırakılırsa e-posta bağlantıları gösterilmez.'
+      - name: phone
+        label: Görünen telefon numarası
+        type: string
+      - name: whatsapp
+        label: WhatsApp numarası
+        type: string
+        required: true
+        pattern: '^[0-9]{10,15}$'
+        description: 'Ülke koduyla, boşluk ve + işareti olmadan. Örnek: 905345076186'
+      - name: instagram
+        label: Instagram bağlantısı
+        type: string
+      - name: instagramHandle
+        label: Instagram kullanıcı adı
+        type: string
+      - name: previewMode
+        label: Tasarım önizlemesi
+        type: boolean
+        description: 'Açıkken örnek içerikler ve önizleme uyarısı görünür; arama motorları için noindex uygulanır. Gerçek yayına geçmeden gerçek içerikleri hazırlayıp bu seçeneği kapatın. Örnek işaretli içerikler otomatik gizlenir.'
+      - name: guidesEnabled
+        label: Dijital rehberler bölümünü göster
+        type: boolean
+        description: 'En az bir yayımlanmış rehber de bulunmalıdır. Ödeme ve teslim harici satış sağlayıcısında gerçekleşir.'
+      - name: heroEyebrow
+        label: Ana ekran üst başlığı
+        type: string
+      - name: heroTitle
+        label: Ana ekran başlığı
+        type: string
+      - name: heroAccent
+        label: Ana ekran vurgulu başlığı
+        type: string
+      - name: heroDescription
+        label: Ana ekran açıklaması
+        type: text
+      - name: heroImage
+        label: Ana ekran fotoğrafı
+        type: image
+      - name: heroImageAlt
+        label: Ana ekran fotoğraf açıklaması
+        type: string
+        description: 'Ekran okuyucular için fotoğrafın içeriğini açıklayın.'
+      - name: aboutTitle
+        label: Hakkımızda başlığı
+        type: string
+      - name: aboutIntro
+        label: Hakkımızda kısa metni
+        type: text
+      - name: aboutBody
+        label: Hakkımızda devam metni
+        type: text
+      - name: businessIntro
+        label: Kurumsal iş birliği açıklaması
+        type: text
+      - name: sections
+        label: Ana sayfa bölüm sıralaması
+        type: select
+        list: true
+        description: 'Bölümleri sıralayın. Görünmesini istemediğiniz bölümü listeden çıkarın. Her bölümü en fazla bir kez ekleyin.'
+        options:
+          values:
+            - name: hotels
+              label: Otel incelemeleri
+            - name: experiences
+              label: Etkinlikler & Deneyimler
+            - name: about
+              label: Hakkımızda
+            - name: business
+              label: Kurumsal iş birlikleri
+            - name: instagram
+              label: Instagram
+      - name: privacyText
+        label: Gizlilik ve iletişim açıklaması
+        type: text
+      - name: copyright
+        label: Telif hakkı sahibi
+        type: string
+
+  - name: hotels
+    label: Otel incelemeleri
+    type: collection
+    path: content/hotels
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: title
+      fields: [title, region, published, sample]
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: İnceleme başlığı
+        component: title
+      - name: slug
+        label: Sayfa adresi
+        component: slug
+      - name: published
+        label: Yayımla
+        component: published
+      - name: sample
+        label: Örnek içerik
+        component: sample
+      - name: date
+        label: Son güncelleme tarihi
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: region
+        label: Bölge
+        component: region
+        required: true
+      - name: location
+        label: Konum
+        type: string
+        required: true
+      - name: holidayType
+        label: Tatil tipi
+        type: select
+        required: true
+        options:
+          values: ['Aile tatili', 'Sakin kaçamak', 'Keşif & deneyim', 'Çiftlere özel', 'Wellness']
+      - name: experience
+        label: İçeriğin dayanağı
+        type: select
+        required: true
+        options:
+          values: ['Bizzat deneyimledim', 'Sektörel değerlendirme', 'Araştırma notları']
+      - name: image
+        label: Kapak fotoğrafı
+        type: image
+        required: true
+      - name: imageAlt
+        label: Kapak fotoğraf açıklaması
+        type: string
+        required: true
+      - name: summary
+        label: Kısa açıklama
+        type: text
+        required: true
+      - name: readingMinutes
+        label: Okuma süresi (dakika)
+        type: number
+      - name: featured
+        label: Öncelikli göster
+        type: boolean
+      - name: body
+        label: İnceleme yazısı
+        component: body
+      - name: gallery
+        label: Fotoğraf galerisi
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Fotoğraf
+            type: image
+            required: true
+          - name: alt
+            label: Fotoğraf açıklaması
+            type: string
+            required: true
+      - name: videoUrl
+        label: Video bağlantısı (isteğe bağlı)
+        type: string
+        description: 'YouTube veya Instagram video bağlantısı. Video harici sayfada açılır.'
+      - name: seoTitle
+        label: Arama motoru başlığı
+        type: string
+      - name: seoDescription
+        label: Arama motoru açıklaması
+        type: text
+
+  - name: events
+    label: Etkinlikler & Deneyimler
+    type: collection
+    path: content/events
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: title
+      fields: [title, date, status, published]
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Etkinlik adı
+        component: title
+      - name: slug
+        label: Sayfa adresi
+        component: slug
+      - name: published
+        label: Yayımla
+        component: published
+      - name: sample
+        label: Örnek etkinlik
+        component: sample
+      - name: date
+        label: Etkinlik tarihi
+        type: date
+        default: ''
+        options:
+          format: yyyy-MM-dd
+      - name: endDate
+        label: Bitiş tarihi (birden çok gün ise)
+        type: date
+        default: ''
+        options:
+          format: yyyy-MM-dd
+      - name: time
+        label: Saat aralığı
+        type: string
+        description: 'Örnek: 09.30–12.00'
+      - name: location
+        label: Mekân / konum
+        type: string
+      - name: category
+        label: Deneyim türü
+        type: select
+        required: true
+        options:
+          values: ['Wellness & Wellbeing', 'Creative Experiences', 'Gastronomy & Social']
+      - name: status
+        label: Başvuru durumu
+        type: select
+        required: true
+        description: 'Tarihi geçen etkinlikler de otomatik olarak geçmiş etkinlikler altında gösterilir.'
+        options:
+          values:
+            - name: planning
+              label: Duyuru bekleniyor
+            - name: open
+              label: Başvuruya açık
+            - name: full
+              label: Kontenjan doldu
+            - name: past
+              label: Geçmiş etkinlik
+            - name: cancelled
+              label: İptal edildi
+      - name: image
+        label: Etkinlik kapak fotoğrafı
+        type: image
+        required: true
+      - name: imageAlt
+        label: Fotoğraf açıklaması
+        type: string
+      - name: summary
+        label: Kısa açıklama
+        type: text
+      - name: instructor
+        label: Eğitmen / konuk
+        type: string
+      - name: includes
+        label: Dahil olan hizmetler
+        type: text
+      - name: capacity
+        label: Kontenjan (isteğe bağlı)
+        type: number
+        description: 'Bilgi amaçlı gösterilir; başvurularla otomatik azalmaz.'
+      - name: priceLabel
+        label: Katılım ücreti açıklaması (isteğe bağlı)
+        type: string
+        description: 'Yalnızca bilgi amaçlıdır. Sitede ödeme veya bilet satışı yapılmaz.'
+      - name: conditions
+        label: Katılım ve iptal koşulları
+        type: text
+      - name: body
+        label: Etkinlik açıklaması
+        component: body
+
+  - name: guides
+    label: Dijital rehberler (hazırlık)
+    type: collection
+    path: content/guides
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: title
+      fields: [title, date, published]
+    fields:
+      - name: title
+        label: Rehber adı
+        component: title
+      - name: slug
+        label: Sayfa adresi
+        component: slug
+      - name: published
+        label: Yayımla
+        component: published
+      - name: sample
+        label: Örnek ürün
+        component: sample
+      - name: date
+        label: Güncelleme tarihi
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: image
+        label: Kapak
+        type: image
+      - name: imageAlt
+        label: Kapak açıklaması
+        type: string
+      - name: summary
+        label: Kısa açıklama
+        type: text
+      - name: body
+        label: Ürün açıklaması ve içerik listesi
+        component: body
+      - name: purchaseUrl
+        label: Harici satış sayfası
+        type: string
+        description: 'Ödeme ve güvenli dijital teslim sağlayıcınızın HTTPS bağlantısı. Satılacak PDF dosyasını GitHub deposuna yüklemeyin.'
+      - name: priceLabel
+        label: Fiyat açıklaması
+        type: string

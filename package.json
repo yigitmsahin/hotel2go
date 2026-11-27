@@ -1,0 +1,22 @@
+{
+  "name": "hotel2go",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hotel2Go — GitHub Pages için statik, Pages CMS ile düzenlenebilir web sitesi.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "marked": "^18.2.1",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Ailece iyi hissettiren bir tatil",
+  "slug": "antalya-aile-tatili",
+  "published": true,
+  "sample": true,
+  "date": "2026-11-23",
+  "region": "Antalya",
+  "location": "Antalya",
+  "holidayType": "Aile tatili",
+  "experience": "Araştırma notları",
+  "image": "/assets/images/hero-resort.webp",
+  "imageAlt": "Akşam ışıklarıyla aydınlatılmış bir tesis ve havuzu; temsili fotoğraf",
+  "summary": "Herkesin kendine yer bulabildiği bir tatil için otel seçerken bakılabilecek küçük ama önemli detaylar.",
+  "readingMinutes": 4,
+  "featured": false,
+  "body": "## Herkes için güzel bir mola\nBu örnek şablon, ailece seyahat ederken otel seçimini kolaylaştıracak soruları bir araya getirir. Belirli bir oteli önermez; fotoğraf temsili olarak kullanılmıştır.\n\n## Odanın düzeni\nYatak sayısı, bağlantılı oda seçeneği ve bebek yatağı koşullarını tesisten öğren. Fotoğraflarla satın alınacak oda tipinin aynı olduğunu doğrula.\n\n## Çocuklara uygun hizmetler\nYaş sınırları, gözetim koşulları, çalışma saatleri ve ek ücretler güncel bilgi gerektirir. Özel gereksinimlerini seyahatten önce paylaş.\n\n## Ortak alanlar\nYürüme mesafeleri, gölgeli dinlenme alanları ve plaja erişim aile üyelerinin ihtiyaçlarına uygun olmalı.\n\n## Yeme içme ve günlük plan\nÖğün saatlerini, beslenme seçeneklerini ve yakın çevredeki imkanları öğrenerek esnek bir plan hazırla.\n\nGerçek incelemeler eklenirken bu şablon tesisin doğrulanmış bilgileriyle tamamlanacaktır.",
+  "seoTitle": "Antalya Aile Tatili İnceleme Şablonu",
+  "seoDescription": "Aile tatili için oda düzeni, ortak alanlar ve çocuklara uygun hizmetleri değerlendiren örnek otel incelemesi."
+}

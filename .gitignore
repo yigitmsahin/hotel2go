@@ -1,0 +1,7 @@
+node_modules/
+dist/
+tmp/
+.env
+.env.*
+*.log
+Hotel2Go_Web_Sitesi_Proje_Dokumani_Guncel.pdf
