@@ -1,3 +1,5 @@
+
+
 media:
   input: assets/images
   output: /assets/images
@@ -124,15 +126,15 @@ content:
         description: 'Bölümleri sıralayın. Görünmesini istemediğiniz bölümü listeden çıkarın. Her bölümü en fazla bir kez ekleyin.'
         options:
           values:
-            - name: hotels
+            - value: hotels
               label: Otel incelemeleri
-            - name: experiences
+            - value: experiences
               label: Etkinlikler & Deneyimler
-            - name: about
+            - value: about
               label: Hakkımızda
-            - name: business
+            - value: business
               label: Kurumsal iş birlikleri
-            - name: instagram
+            - value: instagram
               label: Instagram
       - name: privacyText
         label: Gizlilik ve iletişim açıklaması
@@ -150,8 +152,10 @@ content:
     view:
       primary: title
       fields: [title, region, published, sample]
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: İnceleme başlığı
@@ -245,8 +249,10 @@ content:
     view:
       primary: title
       fields: [title, date, status, published]
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Etkinlik adı
@@ -292,15 +298,15 @@ content:
         description: 'Tarihi geçen etkinlikler de otomatik olarak geçmiş etkinlikler altında gösterilir.'
         options:
           values:
-            - name: planning
+            - value: planning
               label: Duyuru bekleniyor
-            - name: open
+            - value: open
               label: Başvuruya açık
-            - name: full
+            - value: full
               label: Kontenjan doldu
-            - name: past
+            - value: past
               label: Geçmiş etkinlik
-            - name: cancelled
+            - value: cancelled
               label: İptal edildi
       - name: image
         label: Etkinlik kapak fotoğrafı
@@ -309,6 +315,7 @@ content:
       - name: imageAlt
         label: Fotoğraf açıklaması
         type: string
+        required: true
       - name: summary
         label: Kısa açıklama
         type: text
@@ -379,3 +386,7 @@ content:
       - name: priceLabel
         label: Fiyat açıklaması
         type: string
+
+settings:
+  content:
+    merge: true
